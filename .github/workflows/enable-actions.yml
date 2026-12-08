@@ -1,0 +1,13 @@
+name: Enable Actions
+# 这个文件的作用：强制 GitHub 重新扫描并注册 .github/workflows 目录下的所有 workflow。
+# fork 仓库长期不活动后，Actions 会进入"配置已启用但未注册"的状态，push/dispatch 均不生效。
+# 本文件可长期保留，也可在 Actions 恢复后删除。
+
+on:
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "actions registered"
